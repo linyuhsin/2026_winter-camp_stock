@@ -1,0 +1,3 @@
+team,stock_name,stock_qty,price,side,_idx,reason
+8,o,30,162,sell,18,insufficient_shares
+12,i,150,75,sell,40,insufficient_shares

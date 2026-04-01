@@ -1,0 +1,35 @@
+import matplotlib.pyplot as plt
+import numpy as np
+
+# 設定圖形大小
+plt.figure(figsize=(8, 6))
+
+# 定義四個頂點
+x = [0, 2, 6, 4]
+y = [0, 0, 4, 4]
+
+# 填充多邊形區域 (平行四邊形)
+plt.fill(x, y, 'skyblue', alpha=0.5, label='f(x,y) > 0')
+
+# 繪製邊界線
+plt.plot([0, 4], [0, 4], 'k--', label='x = y')       # 左邊界
+plt.plot([2, 6], [0, 4], 'k-', label='x = y + 2')    # 右邊界
+plt.hlines(0, 0, 2, colors='r', linestyles='-', label='y = 0') # 下邊界
+plt.hlines(4, 4, 6, colors='r', linestyles='--', label='y = 4') # 上邊界
+
+# 標記頂點座標
+vertices = [(0,0), (2,0), (6,4), (4,4)]
+for vx, vy in vertices:
+    plt.plot(vx, vy, 'ro') # 紅點
+    plt.text(vx, vy+0.2, f'({vx},{vy})', ha='center', fontsize=12)
+
+# 設定座標軸範圍與標籤
+plt.xlim(-1, 8)
+plt.ylim(-1, 6)
+plt.xlabel('x')
+plt.ylabel('y')
+plt.title('Region for f(x,y) > 0')
+plt.grid(True)
+plt.legend()
+
+plt.show()
